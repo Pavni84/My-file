@@ -1,0 +1,100 @@
+#include <stdio.h>
+#include <string.h>
+
+#define ROWS 5
+#define COLS 10
+
+// Each slot will store vehicle number or "-" if empty
+char parking[ROWS][COLS][20];
+
+// Function to initialize parking with "-"
+void initializeParking() {
+    for(int i = 0; i < ROWS; i++) {
+        for(int j = 0; j < COLS; j++) {
+            strcpy(parking[i][j], "-");
+        }
+    }
+}
+
+void displayParking() {
+    printf("\n===== Parking Layout (5 x 10) =====\n");
+    for(int i = 0; i < ROWS; i++) {
+        for(int j = 0; j < COLS; j++) {
+            printf("%-10s ", parking[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+// Find first empty slot
+int parkVehicle(char num[]) {
+    for(int i = 0; i < ROWS; i++) {
+        for(int j = 0; j < COLS; j++) {
+            if(strcmp(parking[i][j], "-") == 0) {
+                strcpy(parking[i][j], num);
+                printf("\nVehicle parked at Slot: Row %d, Col %d\n", i+1, j+1);
+                return 1;
+            }
+        }
+    }
+    return 0; // No space
+}
+
+int removeVehicle(char num[]) {
+    for(int i = 0; i < ROWS; i++) {
+        for(int j = 0; j < COLS; j++) {
+            if(strcmp(parking[i][j], num) == 0) {
+                strcpy(parking[i][j], "-");
+                printf("\nVehicle %s removed from Slot: Row %d, Col %d\n", num, i+1, j+1);
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+int main() {
+    int choice;
+    char vehicle[20];
+
+    initializeParking();
+
+    while(1) {
+        printf("\n========== VEHICLE PARKING SYSTEM ==========\n");
+        printf("1. Park a Vehicle\n");
+        printf("2. Remove a Vehicle\n");
+        printf("3. Display Parking Status\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice) {
+            case 1:
+                printf("Enter vehicle number: ");
+                scanf("%s", vehicle);
+                if(!parkVehicle(vehicle))
+                    printf("\nParking Full! No empty slot.\n");
+                break;
+
+            case 2:
+                printf("Enter vehicle number to remove: ");
+                scanf("%s", vehicle);
+                if(!removeVehicle(vehicle))
+                    printf("\nVehicle not found!\n");
+                break;
+
+            case 3:
+                displayParking();
+                break;
+
+            case 4:
+                printf("\nExiting...\n");
+                return 0;
+
+            default:
+                printf("\nInvalid choice!\n");
+        }
+    }
+
+    return 0;
+}
